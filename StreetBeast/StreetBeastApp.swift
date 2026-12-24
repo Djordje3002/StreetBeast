@@ -37,8 +37,8 @@ struct StreetBeastApp: App {
         }
         
         #if DEBUG
-        if !isRunningTests {
-            // Always start from scratch in local debug runs to exercise full app flow.
+        // Only reset a session when explicitly exercising first-launch behavior.
+        if !isRunningTests && ProcessInfo.processInfo.arguments.contains("-resetOnboarding") {
             UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
             AuthManager.shared.logout()
         }

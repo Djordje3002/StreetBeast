@@ -101,6 +101,7 @@ struct TrainingPlan: Identifiable, Codable, Equatable {
             }
 
             var sanitized = step
+            sanitized.exerciseName = trimmedName
             sanitized.durationSeconds = max(5, step.durationSeconds)
             if step.kind == .rest {
                 sanitized.repeatCount = 1

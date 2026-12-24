@@ -1,0 +1,11 @@
+name: Workout domain
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: swift --version
+      - run: sh Tests/run.sh
